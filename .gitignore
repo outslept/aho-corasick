@@ -1,0 +1,32 @@
+# Logs
+*.log
+lerna-debug.log*
+logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+*.local
+
+# Dependency directories
+node_modules
+
+# Build output
+dist
+
+# Editor directories and files
+.idea
+!.vscode/extensions.json
+*.njsproj
+*.ntvs*
+*.sln
+*.suo
+*.sw?
+
+# macOS system files
+.DS_Store
+
+coverage
