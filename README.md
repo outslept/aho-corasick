@@ -23,7 +23,7 @@ console.log(hits);
 console.log(hits.map(m => 'ushers'.slice(m.start, m.end))); // [ 'she', 'he', 'hers' ]
 ```
 
-With payloads and ignoreCase:
+With payloads and `ignoreCase`:
 
 ```ts
 import { build } from 'tiny-aho-corasick';
@@ -47,34 +47,34 @@ for (const m of ac.matchAll('A CAT in a car')) {
 
 ## API
 
-build(patterns, options?): Matcher<number>
-- patterns: readonly string[]
-- Returns a matcher where payload is the pattern index (0‑based).
+`build(patterns, options?): Matcher<number>`
+- `patterns: readonly string[]`
+- Returns a matcher where `payload` is the pattern index (0‑based).
 
-build<T>(patterns, options?): Matcher<T>
-- patterns: readonly [string, T][]
-- Returns a matcher where payload is your T.
+`build<T>(patterns, options?): Matcher<T>`
+- `patterns: readonly [string, T][]`
+- Returns a matcher where `payload` is your `T`.
 
 AhoOptions
-- ignoreCase?: boolean
-  - If true, patterns and text are lower‑cased internally before building/searching.
+- `ignoreCase?: boolean`
+  - If `true`, patterns and text are lower‑cased internally before building/searching.
 
 Matcher<T>
-- matchAll(text: string): IterableIterator<Match<T>>
+- `matchAll(text: string): IterableIterator<Match<T>>`
   - Lazily yields all matches, including overlaps.
-- search(text: string): Match<T>[]
+- `search(text: string): Match<T>[]`
   - Collects all matches into an array.
-- test(text: string): boolean
-  - Returns true if there is at least one match.
+- `test(text: string): boolean`
+  - Returns `true` if there is at least one match.
 
 Match<T>
-- start: number
-- end: number
-- index: number
+- `start: number`
+- `end: number`
+- `index: number`
   - Index of the pattern in the input list.
-- pattern: string
+- `pattern: string`
   - Original (non‑normalized) pattern string you provided.
-- payload: T
+- `payload: T`
 
 ## License
 
